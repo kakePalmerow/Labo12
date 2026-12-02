@@ -38,13 +38,14 @@ class Biblioteca:
         disponibles = []
         for libro in self._libros:
             if libro._disponible:
-                disponibles.append(libro.titulo)
+                disponibles.append(libro)
         return disponibles
     def prestar_por_titulo(self, titulo):
-        for libro in self._libros:
-            if libro.titulo == titulo and libro._disponible:
-                libro.prestar()
-                return True
+        libro = self.buscar_por_titulo(titulo)
+        if libro is None:
+            return False
+        if libro.prestar():
+            return True
         return False
 
 MundoManga = Biblioteca()
